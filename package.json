@@ -14,7 +14,6 @@
     "ftp-srv": "^4.6.3",
     "is-in-subnet": "^4.0.1",
     "magic-bytes.js": "^1.13.1",
-    "memory-stream": "^1.0.0",
     "telebot": "^1.4.1"
   }
 }

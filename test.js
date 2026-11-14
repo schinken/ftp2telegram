@@ -63,6 +63,12 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await assert.rejects(upload('e.png', png, 'user:wrong'), {code: 67});
     assert.strictEqual(sent.length, 4);
 
+    // files above the 50 MB telegram limit are refused, the server keeps running
+    await assert.rejects(upload('big.bin', Buffer.alloc(51 * 1024 * 1024)));
+    assert.strictEqual(sent.length, 4);
+    await upload('f.txt', 'still works');
+    assert.deepStrictEqual(sent[4], ['sendDocument', 'f.txt', 11]);
+
     console.log('ok');
     process.exit(0);
 })().catch(error => {
