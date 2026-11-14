@@ -6,21 +6,15 @@ const path = require('path');
 const {promisify} = require('util');
 const execFile = promisify(require('child_process').execFile);
 
+// Fake fetch, so nothing is sent to telegram
 const sent = [];
-const telegram = (method, filename, size) => {
-    sent.push([method, filename, size]);
-    return filename.startsWith('fail') ? Promise.reject(new Error('telegram is down')) : Promise.resolve();
-};
+global.fetch = async (url, {body}) => {
+    const [field, file] = [...body].find(([name]) => name !== 'chat_id');
+    sent.push([url, body.get('chat_id'), field, file.name, file.size]);
 
-// Fake telebot, so nothing is sent to telegram
-class FakeBot {
-    start() {}
-}
-for (const method of ['sendPhoto', 'sendAnimation', 'sendVideo', 'sendAudio', 'sendDocument']) {
-    FakeBot.prototype[method] = (chatId, buffer, options) => telegram(method, options.fileName, buffer.length);
-}
-const telebotPath = require.resolve('telebot');
-require.cache[telebotPath] = {id: telebotPath, filename: telebotPath, loaded: true, exports: FakeBot};
+    return {ok: !file.name.startsWith('fail'), status: 500, text: async () => 'telegram is down'};
+};
+const call = (method, field, filename, size) => [`https://api.telegram.org/botx/${method}`, '1', field, filename, size];
 
 const Ftp2Telegram = require('./lib/Ftp2telegram');
 const app = new Ftp2Telegram({
@@ -53,10 +47,10 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await upload('d.txt', 'plain text');
 
     assert.deepStrictEqual(sent, [
-        ['sendPhoto', 'a.png', png.length],
-        ['sendAnimation', 'b.gif', 10],
-        ['sendDocument', 'c.json', 7],
-        ['sendDocument', 'd.txt', 10],
+        call('sendPhoto', 'photo', 'a.png', png.length),
+        call('sendAnimation', 'animation', 'b.gif', 10),
+        call('sendDocument', 'document', 'c.json', 7),
+        call('sendDocument', 'document', 'd.txt', 10),
     ]);
 
     // curl exit code 67: login denied
@@ -67,7 +61,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
     await assert.rejects(upload('big.bin', Buffer.alloc(51 * 1024 * 1024)));
     assert.strictEqual(sent.length, 4);
     await upload('f.txt', 'still works');
-    assert.deepStrictEqual(sent[4], ['sendDocument', 'f.txt', 11]);
+    assert.deepStrictEqual(sent[4], call('sendDocument', 'document', 'f.txt', 11));
 
     console.log('ok');
     process.exit(0);
