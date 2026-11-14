@@ -11,12 +11,12 @@ module.exports = {
             portMax: 21010,
         },
         credentials: {
-            'username': 'password'
-        }
+            username: 'password',
+        },
     },
 
     telegram: {
         token: 'xxxxxxxxxxxxxxxxxxxxxxxxx',
-        chatIds: [-1337]
-    }
+        chatIds: [-1337],
+    },
 };

@@ -4,7 +4,6 @@
     <div>A standalone FTP Server forwarding everything to Telegram Chats/Groups</div>
 </div>
 
-
 ## Introduction
 
 There are quite a few (both legacy as well as recent) devices which support FTP as the lowest common denominator for remote data exchange.<br/>
@@ -15,7 +14,7 @@ Hard to configure. Even harder to secure. ASCII Mode(???)
 
 Therefore, the idea is to simply use the least amount of FTP possible and forward everything to better protocols/means of data consumption.
 
-It gets this done by using the awesome `ftp-srv` node library and implementing an in-memory filesystem, working as a FTP DropBox, acknowledging every command like it happend for real. Including CWD, CHDIR, .. 
+It gets this done by using the awesome `ftp-srv` node library and implementing an in-memory filesystem, working as a FTP DropBox, acknowledging every command like it happend for real. Including CWD, CHDIR, ..
 
 ## Description
 
@@ -47,7 +46,3 @@ npm run start
 ```
 
 To keep ftp2telegram running continuously as a service, you can take a look at the basic SystemD unit file, which can be found in `deployment/systemd`.
-
-
-
-

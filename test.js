@@ -21,9 +21,9 @@ const app = new Ftp2Telegram({
     ftp: {
         url: 'ftp://127.0.0.1:2121',
         pasv: {ip: '127.0.0.1', portMin: 21100, portMax: 21110},
-        credentials: {user: 'pass'}
+        credentials: {user: 'pass'},
     },
-    telegram: {token: 'x', chatIds: [1]}
+    telegram: {token: 'x', chatIds: [1]},
 });
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ftp2telegram-'));
@@ -32,7 +32,10 @@ const upload = (name, content, login = 'user:pass') => {
     return execFile('curl', ['-sS', '--max-time', '10', '-T', path.join(tmp, name), `ftp://${login}@127.0.0.1:2121/`]);
 };
 
-const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64');
+const png = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+    'base64',
+);
 
 (async () => {
     await app.listen();
@@ -65,7 +68,7 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 
     console.log('ok');
     process.exit(0);
-})().catch(error => {
+})().catch((error) => {
     console.error(error);
     process.exit(1);
 });
