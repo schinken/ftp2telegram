@@ -59,6 +59,10 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
         ['sendDocument', 'd.txt', 10],
     ]);
 
+    // curl exit code 67: login denied
+    await assert.rejects(upload('e.png', png, 'user:wrong'), {code: 67});
+    assert.strictEqual(sent.length, 4);
+
     console.log('ok');
     process.exit(0);
 })().catch(error => {
