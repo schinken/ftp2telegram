@@ -5,7 +5,21 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "test": "node test.js"
+    "test": "node test.js",
+    "format": "prettier --write ."
+  },
+  "prettier": {
+    "singleQuote": true,
+    "bracketSpacing": false,
+    "printWidth": 120,
+    "overrides": [
+      {
+        "files": "*.js",
+        "options": {
+          "tabWidth": 4
+        }
+      }
+    ]
   },
   "author": "",
   "license": "ISC",
@@ -17,5 +31,8 @@
     "ftp-srv": "^4.6.3",
     "is-in-subnet": "^4.0.1",
     "magic-bytes.js": "^1.13.1"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
   }
 }
