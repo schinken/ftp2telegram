@@ -36,6 +36,9 @@ docker build -t ftp2telegram:latest .
 docker run --dns 8.8.8.8 -p 9021:21 -p 21000-21010:21000-21010 --rm -it  ftp2telegram:latest
 ```
 
+In docker, set `ftp.pasv.ip` in your config to the ip of the docker host. Otherwise clients are told to connect to `127.0.0.1` for the file transfer.<br/>
+The `portMin` and `portMax` settings have to match the published ports.
+
 If you're running it locally, you'll need to do the usual nodejs foo:
 
 ```
