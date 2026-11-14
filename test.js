@@ -9,7 +9,7 @@ const execFile = promisify(require('child_process').execFile);
 const sent = [];
 const telegram = (method, filename, size) => {
     sent.push([method, filename, size]);
-    return Promise.resolve();
+    return filename.startsWith('fail') ? Promise.reject(new Error('telegram is down')) : Promise.resolve();
 };
 
 // Fake telebot, so nothing is sent to telegram
@@ -42,6 +42,10 @@ const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR
 
 (async () => {
     await app.listen();
+
+    // a failed send must not take the server down
+    await upload('fail.png', png);
+    sent.length = 0;
 
     await upload('a.png', png);
     await upload('b.gif', 'GIF89a\x01\x00\x01\x00');
